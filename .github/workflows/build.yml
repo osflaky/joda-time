@@ -3,21 +3,14 @@
 name: Build
 
 on:
-  push:
-    branches:
-      - '*'
-  pull_request:
-    branches:
-      - 'main'
-  workflow_dispatch:
-
+- push
 permissions:
   contents: write
   security-events: write  # for github/codeql-action
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     env:
       MAVEN_ARGS: -e -B -ntp -DtrimStackTrace=false
 
@@ -50,3 +43,9 @@ jobs:
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@70df9def86d22bf0ea4e7f8b956e7b92e7c1ea22  #codeql-bundle-v2.20.7
+    strategy:
+      matrix:
+        os:
+        - ubuntu-latest
+        - macos-latest
+        - windows-latest
